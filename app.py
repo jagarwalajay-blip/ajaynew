@@ -1,5 +1,6 @@
 from fastapi import FastAPI, File, UploadFile
 from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 import torch
 from torchvision import transforms
 from PIL import Image, ImageOps
@@ -7,6 +8,7 @@ import io
 import pickle
 from fastapi.middleware.cors import CORSMiddleware
 app = FastAPI(title="MNIST CNN API")
+
 app.add_middleware(
         CORSMiddleware,
         allow_origins=["*"],
@@ -57,3 +59,4 @@ async def predict(file: UploadFile = File(...)):
 
     except Exception as e:
         return JSONResponse(content={"error": str(e)}, status_code=500)
+
